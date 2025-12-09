@@ -1,0 +1,75 @@
+#+TITLE: Zotra Server Nix Flake
+
+* Overview
+
+This is a Nix flake for installing [[https://github.com/mpedramfar/zotra-server][zotra-server]], a wrapper around Zotero translation server that adds support for fetching attachments.
+
+* Installation
+
+** Using ~nix profile~
+
+To install zotra-server to your profile:
+
+#+begin_src bash
+nix profile install github:ohaukeboe/zotra-server-flake
+#+end_src
+
+** Using ~nix run~
+
+To run zotra-server without installing:
+
+#+begin_src bash
+nix run github:ohaukeboe/zotra-server-flake
+#+end_src
+
+** Using ~nix build~
+
+To build the package locally:
+
+#+begin_src bash
+nix build github:ohaukeboe/zotra-server-flake
+#+end_src
+
+The result will be available in the ~./result~ directory.
+
+** In a flake-based configuration
+
+Add this flake as an input to your ~flake.nix~:
+
+#+begin_src nix
+{
+  inputs = {
+    zotra-server.url = "github:ohaukeboe/zotra-server-flake";
+  };
+
+  outputs = { self, nixpkgs, zotra-server, ... }: {
+    # Use zotra-server.packages.${system}.default in your configuration
+  };
+}
+#+end_src
+
+* Development
+
+To enter a development shell with Node.js and git:
+
+#+begin_src bash
+nix develop
+#+end_src
+
+* Usage
+
+After installation, you can run the server with:
+
+#+begin_src bash
+zotra
+#+end_src
+
+For command-line options:
+
+#+begin_src bash
+zotra --help
+#+end_src
+
+* License
+
+This flake follows the same license as zotra-server: AGPL-3.0
